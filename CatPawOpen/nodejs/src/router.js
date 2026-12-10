@@ -1,6 +1,7 @@
 import cms from './spider/video/cms.js';
+import contact from './spider/video/contact.js';
 
-const spiders = [cms];
+const spiders = [cms, contact];
 const prefix = '/spider';
 
 export default async function router(app) {
@@ -11,7 +12,7 @@ export default async function router(app) {
   app.get('/check', async () => ({ run: !app.stop }));
   app.get('/config', async () => {
     const config = {
-      video: { sites: [], danmuSearchUrl: '', homePageUrl: '', searchSuggestionUrl: '/search/suggestion' },
+      video: { sites: [], danmuSearchUrl: '', homePageUrl: '/spider/youhuyan_contact/7/web', searchSuggestionUrl: '/search/suggestion' },
       read: { sites: [] }, comic: { sites: [] }, music: { sites: [] }, pan: { sites: [] }
     };
     for (const spider of spiders) {
