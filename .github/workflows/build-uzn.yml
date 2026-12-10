@@ -16,11 +16,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
-          cache-dependency-path: CatPawOpen/nodejs/package.json
       - name: Install dependencies
         working-directory: CatPawOpen/nodejs
         run: npm install
@@ -32,7 +32,13 @@ jobs:
           cp CatPawOpen/nodejs/dist.zip ./dist.zip
           cp CatPawOpen/nodejs/dist.zip.md5 ./dist.zip.md5
       - name: Commit package
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: 'build: publish UZN CatPaw package'
-          file_pattern: 'dist.zip dist.zip.md5'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist.zip dist.zip.md5
+          if git diff --cached --quiet; then
+            echo "No package changes to publish."
+          else
+            git commit -m "build: publish UZN CatPaw package"
+            git push
+          fi
