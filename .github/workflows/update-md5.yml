@@ -1,0 +1,28 @@
+name: Generate index.js MD5
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.js"
+
+permissions:
+  contents: write
+
+jobs:
+  md5:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Generate MD5
+        run: md5sum index.js | awk '{print $1}' > index.js.md5
+      - name: Commit checksum
+        run: |
+          if ! git diff --quiet -- index.js.md5; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add index.js.md5
+            git commit -m "chore: update index.js.md5"
+            git push
+          fi
