@@ -1,11 +1,12 @@
 import cms from './spider/video/cms.js';
 import contact from './spider/video/contact.js';
 
-const spiders = [cms, contact];
+const spiders = [cms];
+const pages = [contact];
 const prefix = '/spider';
 
 export default async function router(app) {
-  for (const spider of spiders) {
+  for (const spider of [...spiders, ...pages]) {
     app.register(spider.api, { prefix: prefix + '/' + spider.meta.key + '/' + spider.meta.type });
   }
 
