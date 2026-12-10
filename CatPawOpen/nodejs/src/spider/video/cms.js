@@ -86,8 +86,8 @@ async function home(request) {
   return { class: classes, filters: {} };
 }
 
-async function requestData(source) {
-  const response = await axios.get(source.url, { timeout: 15000, headers: { 'User-Agent': USER_AGENT, ...source.headers } });
+async function requestData(source, params = {}) {
+  const response = await axios.get(apiUrl(source, params), { timeout: 15000, headers: { 'User-Agent': USER_AGENT, ...source.headers } });
   if (!response.data || typeof response.data !== 'object') throw new Error('Invalid CMS response');
   return response.data;
 }
